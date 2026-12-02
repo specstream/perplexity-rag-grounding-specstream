@@ -49,6 +49,8 @@ def _post_or_get(url: str, headers: dict, body: dict | None = None, timeout: int
             message = err.get("message") if isinstance(err, dict) else err or detail.get("message")
         except ValueError:
             message = error.reason
+        finally:
+            error.close()
         raise GroundingError(f"{urllib.parse.urlsplit(url).netloc}: HTTP {error.code}: {message}") from None
 
 
